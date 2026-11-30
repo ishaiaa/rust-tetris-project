@@ -34,9 +34,9 @@ impl Drop for Display {
 #[allow(dead_code)]
 impl Display {
     pub fn new() -> Self {
-        let size = terminal::window_size().unwrap();
-        let width = (size.columns) as usize;
-        let height = (size.rows) as usize;
+        let size = terminal::size().unwrap();
+        let width = (size.0) as usize;
+        let height = (size.1) as usize;
         Self {
             width: width,
             height: height,

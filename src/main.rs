@@ -25,7 +25,7 @@ fn main() -> std::io::Result<()> {
     let mut engine = GameEngine::new();
     engine.debug.toggle_debug(true);
     engine.add_object(Box::new(TetrisGame::new()));
-    // engine.add_object(Box::new(RainbowGoBrr::new()));
+    // engine.add_object(Box::new(engine::ScreenTester::new()));
     engine.run()?;
     Ok(())
 }

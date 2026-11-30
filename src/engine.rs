@@ -2,6 +2,7 @@ mod debug;
 mod display;
 mod fps_smoother;
 mod input_state;
+mod screen_tester;
 
 use std::time::{Duration, Instant};
 
@@ -9,6 +10,7 @@ pub use debug::{Debug, LogType};
 pub use display::Display;
 pub use fps_smoother::FpsSmoother;
 pub use input_state::InputState;
+pub use screen_tester::ScreenTester;
 
 use crossterm::{
     event::{self, Event, KeyCode, KeyEvent, KeyModifiers},
@@ -24,6 +26,7 @@ pub struct GameEngine {
     pub debug: Debug,
     objects: Vec<Box<dyn GameObject>>,
     pub display: Display,
+    highest_fps: f64,
 }
 
 impl GameEngine {
@@ -32,6 +35,7 @@ impl GameEngine {
             debug: Debug::new(),
             objects: Vec::new(),
             display: Display::new(),
+            highest_fps: 0.0,
         }
     }
 
@@ -87,11 +91,15 @@ impl GameEngine {
             self.update(dt, &input);
 
             let fps = fps_smoother.update(dt);
+            if fps as f64 > self.highest_fps {
+                self.highest_fps = fps as f64;
+            }
 
             if self.debug.enabled {
                 self.debug.draw_debug(
                     &[
                         &format!("{:5.0} FPS", fps),
+                        &format!("{:5.0} HI-FPS", self.highest_fps),
                         &format!(
                             "Screen Size: ({},{})",
                             self.display.width, self.display.height
